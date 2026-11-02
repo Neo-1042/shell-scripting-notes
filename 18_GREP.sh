@@ -10,7 +10,7 @@ grep [options] [pattern] [file...]
 -i # Ignores UPPERCASE or lowercase
 grep -i "error" app.log
 
--v # Invert march (returns lines that do NOT MATCH)
+-v # InVert match (returns lines that do NOT MATCH)
 grep -v "DEBUG" app.log
 
 -r or -R # Search recursively through directories
@@ -24,6 +24,14 @@ grep -n "main" script.sh
 
 -c # Count the number of matching lines
 grep -c "Failed login" auth.log
+
+# -A 3 ---> Show 3 lines After the match
+# -B 3 ---> Show 3 lines Before the match
+# -C 3 ---> Show 3 lines before + after the match
+# Show 3 lines after the match:
+grep -n -i -A 3 "OutOfMemoryError" SystemOut.log
+
+-w # Forces the pattern to match 
 
 -E # Use Extended Regex (like egrep)
 # egrep is a legacy command that does the exact same thing as grep -E
@@ -47,7 +55,7 @@ grep -c "Failed login" auth.log
 grep "cat\|dog" pets.txt
 
 # grep -E (ERE) understands the pipe natively:
-grep "cat|dog" pets.txt
+grep -E "cat|dog" pets.txt
 
 # Clean example:
 grep -e "(cat|dog)s?"

@@ -1,0 +1,27 @@
+[10/20/26 14:15:02:102 EST] 0000001a SystemOut     O [INFO] com.acme.banking.servlet.InitServlet - Application [BankingEAR] starting initialization...
+[10/20/26 14:15:03:450 EST] 0000001a SystemOut     O [INFO] com.acme.banking.db.ConnectionPool - Database connection pool initialized. Max connections: 50.
+[10/20/26 14:15:05:012 EST] 0000001a WSVR0001I: Server server1 open for e-business
+[10/20/26 14:16:22:841 EST] 0000003b SystemOut     O [INFO] com.acme.banking.auth.AuthManager - User admin authenticated from IP 192.168.1.105
+[10/20/26 14:17:05:119 EST] 0000004c SystemOut     O [INFO] com.acme.banking.auth.AuthManager - User jdoe authenticated from IP 10.0.4.12
+[10/20/26 14:18:40:902 EST] 0000004c SystemOut     O [WARN] com.acme.banking.service.TransferService - Slow response detected for account ACCT-9942 (Elapsed: 3400ms)
+[10/20/26 14:19:12:303 EST] 0000005d SystemErr     R com.ibm.ws.webcontainer.servlet.ServletWrapper service SRVE0068E: Uncaught exception created in one of the service methods of the servlet [PaymentGatewayServlet] in application [BankingEAR]. Exception created : java.lang.NullPointerException
+	at com.acme.banking.payment.PaymentGatewayServlet.doPost(PaymentGatewayServlet.java:84)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:707)
+	at com.ibm.ws.webcontainer.servlet.ServletWrapper.service(ServletWrapper.java:1230)
+[10/20/26 14:20:00:001 EST] 00000021 SystemOut     O [INFO] com.acme.banking.jobs.BatchJobScheduler - Batch job [NightlyReconciliation] triggered.
+[10/20/26 14:21:15:550 EST] 0000003b SECJ0056E: Authentication failed for user guest from IP 192.168.1.220. Reason: Invalid credentials.
+[10/20/26 14:22:01:710 EST] 0000006e SystemOut     O [ERROR] com.acme.banking.db.TransactionDAO - ORA-00060: deadlock detected while waiting for resource
+[10/20/26 14:22:01:715 EST] 0000006e SystemOut     O com.acme.banking.exception.DAOException: Failed to execute transaction TX-88219
+	at com.acme.banking.db.TransactionDAO.execute(TransactionDAO.java:210)
+	at com.acme.banking.service.TransferService.process(TransferService.java:145)
+[10/20/26 14:23:44:002 EST] 0000007f WSVR0605W: Thread "WorkManager.default : 3" (00000080) has been active for 620000 milliseconds and may be hung. Total 1 threads may be hung.
+[10/20/26 14:24:10:111 EST] 0000004c SystemOut     O [INFO] com.acme.banking.auth.AuthManager - User msmith authenticated from IP 10.0.4.55
+[10/20/26 14:25:30:890 EST] 0000003b SystemOut     O [WARN] com.acme.banking.cache.SessionCache - Memory threshold exceeded 85%. Triggering cleanup.
+[10/20/26 14:26:01:400 EST] 0000008f SystemOut     O [ERROR] com.acme.banking.cache.SessionCache - OutOfMemoryError encountered during allocation.
+[10/20/26 14:26:01:405 EST] 0000008f SystemErr     R java.lang.OutOfMemoryError: Java heap space
+	at com.acme.banking.cache.SessionCacheManager.allocate(SessionCacheManager.java:142)
+	at com.acme.banking.cache.SessionCacheManager.store(SessionCacheManager.java:88)
+	at com.acme.banking.servlet.SessionServlet.doGet(SessionServlet.java:45)
+[10/20/26 14:27:12:000 EST] 0000001a CWWIM4001E: The user "user_temp" could not be found in repository "LDAPRepository".
+[10/20/26 14:28:05:222 EST] 0000004c SystemOut     O [INFO] com.acme.banking.service.TransferService - Transfer TX-88220 completed successfully in 120ms.
+[10/20/26 14:29:50:611 EST] 0000003b SystemOut     O [ERROR] com.acme.banking.payment.PaymentGatewayServlet - Gateway timeout after 30000ms.
