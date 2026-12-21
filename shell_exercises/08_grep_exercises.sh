@@ -37,3 +37,19 @@ grep -n -i -E "WSVR0605W|ORA-00060" SystemOut.log
 # -v: invert match. Return the lines that do NOT match with the given pattern.
 grep -n -v "\[INFO\]" SystemOut.log
 # !!! Escape the brackets \[ \] so that regex won't interpret these as character class (wildcards).
+
+# EXERCISE 6: Regex Anchors (Finding Stack Traces)
+# Task: Find all lines in the log that are Java stack trace execution lines (lines starting with a tab or spaces followed by `at `).
+
+grep -i -n -E "^\s*at" SystemOut.log
+# ^ is an anchor matching the beginning of a line.
+# \s* matches zero or more whitespace characters (tabs or spaces)
+# (que empiece con cero o más espacios (tabs o espacios))
+# at matches the literal phrase "at "
+
+# EXERCISE 7: Extracting Patterns (-o flag)
+# Task: Extract ONLY the IPv4 addresses from the log file (one IP per line), ignoring the rest of the surrounding log content.
+# -o = --only-matching (descarta el resto de la línea)
+# Cada coincidencia se muestra en una línea nueva por separado
+
+grep -E -o "([0-9]{1,3}\.){3}[0-9]{1,3}" SystemOut.log
