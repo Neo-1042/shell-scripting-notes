@@ -53,3 +53,14 @@ grep -i -n -E "^\s*at" SystemOut.log
 # Cada coincidencia se muestra en una línea nueva por separado
 
 grep -E -o "([0-9]{1,3}\.){3}[0-9]{1,3}" SystemOut.log
+grep -E --only-matching "([0-9]{1,3}\.){3}[0-9]{1,3}" SystemOut.log
+
+# EXERCISE 8: Matching Specific WAS Error Codes
+# Task: Match all lines containing WebSphere error/warning message IDs that
+# end with the letter E
+# (indicating an Error level WAS message ID, such as SRVE0068E, SECJ0056E or CWWIM4001E).
+# Pattern: [A-Z] (4 times) [0-9] (4 times) E
+
+grep -i -n -E "[A-Z]{4}[0-9]{4}E" SystemOut.log
+
+# Nice practice.
